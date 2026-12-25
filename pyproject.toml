@@ -12,6 +12,9 @@ dependencies = [
     "aiomqtt",
 ]
 
+[project.entry-points."qtoggleserver.event_handlers"]
+mqtt = "qtoggleserver.mqtt:MQTTEventHandler"
+
 [dependency-groups]
 dev = [
     "pre-commit",

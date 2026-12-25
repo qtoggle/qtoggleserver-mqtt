@@ -33,6 +33,117 @@ class MQTTEventHandler(TemplateNotificationsHandler):
         "slave-device-remove": None,
     }
 
+    DISPLAY_NAME = "MQTT Publisher"
+    DESCRIPTION = "Publishes events to an MQTT broker."
+    PARAMS = {
+        "server": {
+            "min": 1,
+            "display_name": "Server",
+            "description": "The host name or the IP address of the MQTT broker.",
+            "group": "Connection",
+            "order": 10,
+        },
+        "port": {"min": 1, "max": 65535, "display_name": "Port", "group": "Connection", "order": 20},
+        "username": {
+            "display_name": "Username",
+            "description": "A template that may use the attributes of this device.",
+            "group": "Connection",
+            "order": 30,
+        },
+        "password": {
+            "display_name": "Password",
+            "description": "A template that may use the attributes of this device.",
+            "sensitive": True,
+            "group": "Connection",
+            "order": 40,
+        },
+        "client_id": {
+            "display_name": "Client ID",
+            "description": "A template that may use the attributes of this device.",
+            "group": "Connection",
+            "order": 50,
+        },
+        "reconnect_interval": {
+            "min": 1,
+            "unit": "s",
+            "display_name": "Reconnect Interval",
+            "description": "How long to wait before connecting again after an error.",
+            "group": "Connection",
+            "order": 60,
+        },
+        "client_logging": {
+            "display_name": "Client Logging",
+            "description": "Add the logs of the MQTT client to those of the server.",
+            "group": "Connection",
+            "order": 70,
+        },
+        "tls_enable": {"display_name": "Use TLS", "group": "TLS", "order": 100},
+        "tls_verify": {
+            "display_name": "Verify Certificate",
+            "description": "Without it, the connection is encrypted, but the server could be a false one.",
+            "group": "TLS",
+            "order": 110,
+        },
+        "tls_ca": {
+            "display_name": "CA File",
+            "description": "The full path to a CA file, for certificates that are self-signed.",
+            "group": "TLS",
+            "order": 120,
+        },
+        "tls_cert": {
+            "display_name": "Client Certificate File",
+            "description": "The full path to a certificate, for servers that ask clients for one.",
+            "group": "TLS",
+            "order": 130,
+        },
+        "tls_key": {
+            "display_name": "Client Key File",
+            "description": "The full path to the key of the client certificate.",
+            "group": "TLS",
+            "order": 140,
+        },
+        "topic": {
+            "min": 1,
+            "display_name": "Topic",
+            "description": "A template that may use the same fields as those of messages.",
+            "group": "Messages",
+            "order": 200,
+        },
+        "qos": {
+            "choices": [
+                {"value": 0, "display_name": "At Most Once"},
+                {"value": 1, "display_name": "At Least Once"},
+                {"value": 2, "display_name": "Exactly Once"},
+            ],
+            "display_name": "Quality of Service",
+            "group": "Messages",
+            "order": 210,
+        },
+        "template": {
+            "type": "string",
+            "display_name": "Template",
+            "description": "The template of all messages. Without any template, messages hold the event as JSON.",
+            "group": "Messages",
+            "order": 220,
+        },
+        "templates": {
+            "values": {"type": "string", "nullable": True},
+            "description": (
+                "The templates of messages, by event type. Ignored when there is a template for all messages."
+            ),
+            "group": "Messages",
+            "order": 230,
+        },
+        "json_context_fields": {
+            "display_name": "JSON Fields",
+            "description": "The fields to keep in messages without a template. All of them, if left empty.",
+            "group": "Messages",
+            "order": 240,
+        },
+        "skip_startup": {"group": "Events", "order": 300},
+        "filter": {"group": "Events", "order": 310},
+    }
+
     logger = logger
 
     def __init__(
