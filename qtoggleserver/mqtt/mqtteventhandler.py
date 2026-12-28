@@ -292,5 +292,6 @@ class MQTTEventHandler(TemplateNotificationsHandler):
         context.pop("port", None)
         context.pop("device", None)
         context.pop("slave", None)
+        context.pop("peripheral", None)
 
         return context
